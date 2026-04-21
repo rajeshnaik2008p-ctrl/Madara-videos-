@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "Video": {
+      "title": "Video",
+      "description": "Metadata for a video available on the platform.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the video" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "thumbnailUrl": { "type": "string", "description": "URL to the preview image" },
+        "videoUrl": { "type": "string", "description": "Direct URL to the video file" },
+        "category": { "type": "string", "description": "Genre or category (e.g., Action, Drama, Sci-Fi)" },
+        "subjects": { "type": "array", "items": { "type": "string" }, "description": "Specific topics or tags" },
+        "subtitleUrl": { "type": "string", "description": "URL to the VTT subtitle file" },
+        "duration": { "type": "string", "description": "Duration as a string (e.g., 2h 15m)" },
+        "ownerId": { "type": "string", "description": "UID of the owner who uploaded it" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of upload" }
+      },
+      "required": ["title", "videoUrl", "ownerId", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized user with upload permissions.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/videos/{videoId}": {
+      "schema": "Video",
+      "description": "Collection of all public videos."
+    },
+    "/admins/{userId}": {
+      "schema": "Admin",
+      "description": "List of UIDs authorized to upload videos."
+    }
+  }
+}
